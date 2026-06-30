@@ -1,0 +1,17 @@
+{
+  "name": "immigration-content-ops-demo",
+  "private": true,
+  "scripts": {
+    "dev": "pnpm --filter web dev",
+    "api": "python -m uvicorn app.main:app --app-dir apps/api --reload --port 8000",
+    "test": "pnpm --filter web test && python -m pytest apps/api/tests -q",
+    "build": "pnpm --filter web build"
+  },
+  "packageManager": "pnpm@11.7.0",
+  "pnpm": {
+    "ignoredBuiltDependencies": ["sharp"]
+  },
+  "devDependencies": {
+    "typescript": "5.7.3"
+  }
+}

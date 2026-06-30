@@ -1,0 +1,24 @@
+[
+  {
+    "id": "sg-mas-family-office-aml-2026",
+    "country": "新加坡",
+    "source_name": "MAS Regulatory Updates",
+    "title": "新加坡 MAS 强化单一家族办公室反洗钱审查",
+    "summary": "新加坡金融管理局更新家族办公室监管预期，强调资金来源、受益人识别和持续监控。",
+    "url": "https://www.mas.gov.sg/",
+    "published_at": "2026-06-20",
+    "risk_level": "high",
+    "tags": ["MAS", "家族办公室", "反洗钱", "身份规划"]
+  },
+  {
+    "id": "ca-investor-pathway-2026",
+    "country": "加拿大",
+    "source_name": "IRCC Program Delivery Updates",
+    "title": "加拿大更新创业与投资类申请材料核验口径",
+    "summary": "加拿大移民部门对投资类和创业类路径的资金证明、商业计划真实性提出更细化审查。",
+    "url": "https://www.canada.ca/en/immigration-refugees-citizenship.html",
+    "published_at": "2026-06-12",
+    "risk_level": "medium",
+    "tags": ["加拿大", "移民", "投资身份", "创业签证"]
+  }
+]
