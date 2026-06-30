@@ -5,8 +5,12 @@ coverage/
 __pycache__/
 .pytest_cache/
 .venv/
+.vercel/
 *.pyc
 *.log
 .env
+.env.local
 apps/web/.next/
+apps/web/.vercel/
+apps/web/.env.local
 apps/api/.env
