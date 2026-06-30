@@ -233,15 +233,6 @@ export function DashboardClient({ activePage }: { activePage: PageKey }) {
               </Link>
             ))}
           </nav>
-          <div className="mt-6 rounded-lg border border-zinc-200 bg-white p-4 max-lg:hidden">
-            <div className="flex items-center gap-2 text-sm font-semibold">
-              <ShieldCheck size={16} className="text-teal-600" />
-              运营闭环
-            </div>
-            <p className="mt-3 text-xs leading-6 text-zinc-500">
-              法规更新进入证据库，生成内容前先检索来源，发布后用互动和线索数据优化下一轮选题与 Prompt。
-            </p>
-          </div>
         </aside>
 
         <section className="flex h-full min-h-0 flex-col overflow-hidden px-8 py-5 max-md:px-4 max-md:py-3">
