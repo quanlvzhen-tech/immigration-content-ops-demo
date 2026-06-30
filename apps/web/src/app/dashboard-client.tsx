@@ -207,24 +207,24 @@ export function DashboardClient({ activePage }: { activePage: PageKey }) {
   }
 
   return (
-    <main className="min-h-screen bg-white text-zinc-950">
-      <div className="grid min-h-screen grid-cols-[248px_1fr] max-lg:grid-cols-1">
-        <aside className="border-r border-zinc-200 bg-zinc-50 px-5 py-6 max-lg:border-b max-lg:border-r-0">
+    <main className="h-screen overflow-hidden bg-white text-zinc-950">
+      <div className="grid h-full min-h-0 grid-cols-[248px_minmax(0,1fr)] max-lg:grid-cols-1 max-lg:grid-rows-[112px_minmax(0,1fr)]">
+        <aside className="h-full overflow-hidden border-r border-zinc-200 bg-zinc-50 px-5 py-5 max-lg:border-b max-lg:border-r-0 max-lg:px-4 max-lg:py-3">
           <Link href="/regulations" className="flex items-center gap-3">
-            <div className="grid h-10 w-10 place-items-center rounded-lg bg-teal-600 text-white">
+            <div className="grid h-10 w-10 shrink-0 place-items-center rounded-lg bg-teal-600 text-white max-lg:h-9 max-lg:w-9">
               <Bot size={21} />
             </div>
             <div>
               <div className="text-sm font-semibold">Global Content Ops</div>
-              <div className="text-xs text-zinc-500">移民法规内容中台</div>
+              <div className="text-xs text-zinc-500 max-sm:hidden">移民法规内容中台</div>
             </div>
           </Link>
-          <nav className="mt-8 space-y-1 text-sm">
+          <nav className="mt-6 space-y-1 text-sm max-lg:mt-3 max-lg:flex max-lg:gap-2 max-lg:overflow-x-auto max-lg:space-y-0 max-lg:pb-1">
             {navItems.map(({ key, label, href, icon: Icon }) => (
               <Link
                 key={key}
                 href={href}
-                className={`flex items-center gap-3 rounded-lg px-3 py-2.5 transition ${
+                className={`flex items-center gap-3 rounded-lg px-3 py-2.5 transition max-lg:shrink-0 max-lg:py-2 ${
                   activePage === key ? "bg-white text-zinc-950 shadow-sm" : "text-zinc-500 hover:bg-white hover:text-zinc-950"
                 }`}
               >
@@ -233,7 +233,7 @@ export function DashboardClient({ activePage }: { activePage: PageKey }) {
               </Link>
             ))}
           </nav>
-          <div className="mt-8 rounded-lg border border-zinc-200 bg-white p-4">
+          <div className="mt-6 rounded-lg border border-zinc-200 bg-white p-4 max-lg:hidden">
             <div className="flex items-center gap-2 text-sm font-semibold">
               <ShieldCheck size={16} className="text-teal-600" />
               运营闭环
@@ -244,31 +244,31 @@ export function DashboardClient({ activePage }: { activePage: PageKey }) {
           </div>
         </aside>
 
-        <section className="px-8 py-6 max-md:px-4">
-          <header className="flex flex-wrap items-center justify-between gap-4 border-b border-zinc-200 pb-5">
-            <div>
-              <h1 className="text-2xl font-semibold tracking-normal">{currentPage.title}</h1>
-              <p className="mt-2 text-sm text-zinc-500">{currentPage.subtitle}</p>
+        <section className="flex h-full min-h-0 flex-col overflow-hidden px-8 py-5 max-md:px-4 max-md:py-3">
+          <header className="flex shrink-0 flex-wrap items-center justify-between gap-4 border-b border-zinc-200 pb-4 max-md:gap-3 max-md:pb-3">
+            <div className="min-w-0">
+              <h1 className="text-2xl font-semibold tracking-normal max-md:text-xl">{currentPage.title}</h1>
+              <p className="mt-1 max-w-4xl truncate text-sm text-zinc-500 max-md:text-xs">{currentPage.subtitle}</p>
             </div>
-            <div className="flex items-center gap-3 max-sm:w-full max-sm:flex-col">
+            <div className="flex items-center gap-3 max-sm:w-full">
               <input
                 value={topic}
                 onChange={(event) => setTopic(event.target.value)}
-                className="h-10 w-72 rounded-lg border border-zinc-200 px-3 text-sm outline-none transition focus:border-teal-600 max-sm:w-full"
+                className="h-10 w-72 min-w-0 rounded-lg border border-zinc-200 px-3 text-sm outline-none transition focus:border-teal-600 max-sm:flex-1"
                 aria-label="流水线主题"
               />
               <button
                 onClick={handleRunPipeline}
                 disabled={isRunning}
-                className="inline-flex h-10 items-center justify-center gap-2 rounded-lg bg-zinc-950 px-4 text-sm font-medium text-white transition hover:bg-teal-600 disabled:cursor-not-allowed disabled:opacity-60 max-sm:w-full"
+                className="inline-flex h-10 shrink-0 items-center justify-center gap-2 rounded-lg bg-zinc-950 px-4 text-sm font-medium text-white transition hover:bg-teal-600 disabled:cursor-not-allowed disabled:opacity-60"
               >
                 <RefreshCw size={16} className={isRunning ? "animate-spin" : ""} />
-                运行闭环
+                <span className="max-sm:hidden">运行闭环</span>
               </button>
             </div>
           </header>
 
-          <div className="mt-6 grid grid-cols-4 gap-4 max-xl:grid-cols-2 max-sm:grid-cols-1">
+          <div className="mt-4 grid shrink-0 grid-cols-4 gap-3 max-xl:grid-cols-2 max-sm:grid-cols-4">
             <Metric label="法规源" value={sources.length.toString()} helper="公开源 + 样例库" />
             <Metric label="证据片段" value={evidenceSnippets.length.toString()} helper="RAG 可引用" />
             <Metric label="合规通过率" value={`${complianceRate}%`} helper="审核台实时风险" />
@@ -276,13 +276,13 @@ export function DashboardClient({ activePage }: { activePage: PageKey }) {
           </div>
 
           {activePage === "regulations" && (
-            <Panel title="法规雷达" icon={<Globe2 size={18} />} action={lastRun} className="mt-6">
+            <Panel title="法规雷达" icon={<Globe2 size={18} />} action={lastRun} className="mt-4 min-h-0 flex-1">
               <RegulationTable sources={sources} />
             </Panel>
           )}
 
           {activePage === "evidence" && (
-            <Panel title="RAG证据库" icon={<SearchCheck size={18} />} action="来源可追溯" className="mt-6">
+            <Panel title="RAG证据库" icon={<SearchCheck size={18} />} action="来源可追溯" className="mt-4 min-h-0 flex-1">
               <div className="grid grid-cols-3 gap-3 max-lg:grid-cols-1">
                 {evidenceSnippets.map((item) => (
                   <div key={item.source} className="rounded-lg border border-zinc-200 bg-zinc-50 p-4">
@@ -297,7 +297,7 @@ export function DashboardClient({ activePage }: { activePage: PageKey }) {
           )}
 
           {activePage === "pipeline" && (
-            <Panel title="Agent流水线" icon={<Activity size={18} />} action="8步可观察" className="mt-6">
+            <Panel title="Agent流水线" icon={<Activity size={18} />} action="8步可观察" className="mt-4 min-h-0 flex-1">
               <div className="grid grid-cols-2 gap-3 max-lg:grid-cols-1">
                 {steps.map((step, index) => (
                   <div key={step.key} className="flex gap-3 rounded-lg border border-zinc-200 bg-white p-3">
@@ -318,7 +318,7 @@ export function DashboardClient({ activePage }: { activePage: PageKey }) {
           )}
 
           {activePage === "topic-factory" && (
-            <Panel title="选题工厂" icon={<Layers3 size={18} />} action="法规转 Brief" className="mt-6">
+            <Panel title="选题工厂" icon={<Layers3 size={18} />} action="法规转 Brief" className="mt-4 min-h-0 flex-1">
               <div className="space-y-3">
                 {topicBriefs.map((brief) => (
                   <div key={brief.title} className="rounded-lg border border-zinc-200 p-4">
@@ -341,7 +341,7 @@ export function DashboardClient({ activePage }: { activePage: PageKey }) {
           )}
 
           {activePage === "content-factory" && (
-            <Panel title="内容生成" icon={<FileText size={18} />} action="结构化 JSON 输出" className="mt-6">
+            <Panel title="内容生成" icon={<FileText size={18} />} action="结构化 JSON 输出" className="mt-4 min-h-0 flex-1">
               <div className="flex flex-wrap gap-2">
                 {channels.map((channel) => (
                   <button
@@ -380,7 +380,7 @@ export function DashboardClient({ activePage }: { activePage: PageKey }) {
           )}
 
           {activePage === "compliance" && (
-            <Panel title="合规审核" icon={<ShieldCheck size={18} />} action="敏感表达扫描" className="mt-6">
+            <Panel title="合规审核" icon={<ShieldCheck size={18} />} action="敏感表达扫描" className="mt-4 min-h-0 flex-1">
               <div className="space-y-3">
                 {complianceItems.map((item) => (
                   <div key={item.title} className="rounded-lg border border-zinc-200 p-4">
@@ -402,7 +402,7 @@ export function DashboardClient({ activePage }: { activePage: PageKey }) {
           )}
 
           {activePage === "calendar" && (
-            <Panel title="发布排期" icon={<CalendarDays size={18} />} action="本周内容计划" className="mt-6">
+            <Panel title="发布排期" icon={<CalendarDays size={18} />} action="本周内容计划" className="mt-4 min-h-0 flex-1">
               <div className="overflow-hidden rounded-lg border border-zinc-200">
                 {calendarItems.map((item) => (
                   <div key={`${item.date}-${item.title}`} className="grid grid-cols-[110px_90px_1fr_100px_88px] gap-3 border-b border-zinc-200 p-4 text-sm last:border-b-0 max-lg:grid-cols-1">
@@ -418,7 +418,7 @@ export function DashboardClient({ activePage }: { activePage: PageKey }) {
           )}
 
           {activePage === "leads-crm" && (
-            <Panel title="线索CRM" icon={<Users size={18} />} action="互动转跟进任务" className="mt-6">
+            <Panel title="线索CRM" icon={<Users size={18} />} action="互动转跟进任务" className="mt-4 min-h-0 flex-1">
               <div className="grid grid-cols-3 gap-3 max-xl:grid-cols-1">
                 {leads.map((lead) => (
                   <div key={lead.name} className="rounded-lg border border-zinc-200 p-4">
@@ -438,7 +438,7 @@ export function DashboardClient({ activePage }: { activePage: PageKey }) {
           )}
 
           {activePage === "analytics" && (
-            <Panel title="数据复盘" icon={<Database size={18} />} action="反向优化内容策略" className="mt-6">
+            <Panel title="数据复盘" icon={<Database size={18} />} action="反向优化内容策略" className="mt-4 min-h-0 flex-1">
               <div className="grid grid-cols-[0.8fr_1.2fr] gap-5 max-lg:grid-cols-1">
                 <div className="space-y-3">
                   {Object.entries(analytics.channels).map(([channel, value]) => (
@@ -465,7 +465,7 @@ export function DashboardClient({ activePage }: { activePage: PageKey }) {
           )}
 
           {activePage === "prompt-lab" && (
-            <Panel title="Prompt实验室" icon={<MessageSquareText size={18} />} action="版本对比" className="mt-6">
+            <Panel title="Prompt实验室" icon={<MessageSquareText size={18} />} action="版本对比" className="mt-4 min-h-0 flex-1">
               <div className="grid grid-cols-3 gap-3 max-xl:grid-cols-1">
                 {promptExperiments.map((item) => (
                   <div key={item.name} className="rounded-lg border border-zinc-200 p-4">
@@ -542,25 +542,27 @@ function Panel({
   children: React.ReactNode;
 }) {
   return (
-    <section className={`rounded-lg border border-zinc-200 bg-white p-5 shadow-[0_18px_60px_rgba(22,33,31,0.08)] ${className}`}>
-      <div className="mb-4 flex items-center justify-between gap-3">
+    <section className={`flex flex-col overflow-hidden rounded-lg border border-zinc-200 bg-white p-5 shadow-[0_18px_60px_rgba(22,33,31,0.08)] max-md:p-4 ${className}`}>
+      <div className="mb-4 flex shrink-0 items-center justify-between gap-3">
         <div className="flex items-center gap-2 text-base font-semibold">
           <span className="text-teal-600">{icon}</span>
           {title}
         </div>
         <span className="text-xs text-zinc-500">{action}</span>
       </div>
-      {children}
+      <div className="min-h-0 flex-1 overflow-auto pr-1">
+        {children}
+      </div>
     </section>
   );
 }
 
 function Metric({ label, value, helper }: { label: string; value: string; helper: string }) {
   return (
-    <div className="rounded-lg border border-zinc-200 bg-white p-4 shadow-[0_18px_60px_rgba(22,33,31,0.08)]">
-      <div className="text-xs text-zinc-500">{label}</div>
-      <div className="mt-2 text-2xl font-semibold">{value}</div>
-      <div className="mt-1 text-xs text-zinc-500">{helper}</div>
+    <div className="min-w-0 rounded-lg border border-zinc-200 bg-white p-3 shadow-[0_18px_60px_rgba(22,33,31,0.08)] max-sm:p-2">
+      <div className="truncate text-xs text-zinc-500">{label}</div>
+      <div className="mt-1 text-2xl font-semibold max-sm:text-lg">{value}</div>
+      <div className="mt-1 truncate text-xs text-zinc-500 max-sm:hidden">{helper}</div>
     </div>
   );
 }
